@@ -3,7 +3,6 @@ import torch.nn as nn
 import torch.nn.functional as F
 from copy import deepcopy
 
-
 class AmhmcNet(nn.Module):
     def __init__(self, backbone, head, feat_dim, num_classes):
         super(AmhmcNet, self).__init__()
