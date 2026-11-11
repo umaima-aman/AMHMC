@@ -127,10 +127,5 @@ https://github.com/Fir-lat/HamOS_OOD
 
 AMHMC is maintained as a separate implementation with its own experiment scripts and outlier-synthesis workflow.
 
----
-
-## Acknowledgements
-
-We acknowledge the original HamOS project and the broader research community for their contributions to out-of-distribution detection and outlier-synthesis research.
 
 
