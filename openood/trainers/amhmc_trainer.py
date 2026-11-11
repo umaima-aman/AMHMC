@@ -733,45 +733,28 @@ class FastRHMCSampler:
         # SUMMARY 
         summary = {
             "epoch_idx": self.current_epoch,
-            "eps_old": float(eps_old.mean()),
-            "eps_new": float(eps_new.mean()),
             "eps_used_curvature": eps_used,
 
-            "accept_rate": float(accept_i.mean()),
             "accepted_outliers": int(accept_i.sum().item()),
 
-            "dH_mean": float(dH_i.mean()),
             "dH_std": float(dH_i.std()),
 
-            "energy_smoothness": smooth["energy_smoothness"],
-
             "lambda_min_0": float(lam0.min()),
-            "lambda_max_0": float(lam0.max()),
-            "lambda_min_f": float(lamF.min()),
+            #"lambda_max_0": float(lam0.max()),
+            #"lambda_min_f": float(lamF.min()),
             "lambda_max_f": float(lamF.max()),
 
-            "eig_spread_0": float((lam0.max() - lam0.min())),
-            "eig_spread_f": float((lamF.max() - lamF.min())),
             "cond_number": float((lamF.max() / lamF.min())) if lamF.min() > 0 else 1e9,
 
-            "step_smoothness": smooth["step_smoothness"],
-            "velocity_smoothness": smooth["velocity_smoothness"],
-            "curvature_smoothness": smooth["curvature_smoothness"],
 
-            "geodesic_error": float(geod.mean()),
-            "isotropy_error": float((lam0 - lamF.view(-1)).abs().mean()),
+            #"geodesic_error": float(geod.mean()),
+            #"isotropy_error": float((lam0 - lamF.view(-1)).abs().mean()),
 
-            #"sac_actor_loss": logs["actor_loss"] if logs else None,
-            #"sac_critic_loss": logs["critic_loss"] if logs else None,
-            "sac_actor_loss": logs.get("actor_loss") if logs is not None else None,
-            "sac_critic_loss": logs.get("critic_loss") if logs is not None else None,
-            "sac_buffer_size": len(self.controller.buffer),
+            #"sac_actor_loss": logs.get("actor_loss") if logs is not None else None,
+            #"sac_critic_loss": logs.get("critic_loss") if logs is not None else None,
 
-            "reward_mean": float(reward.mean()),
-            "reward_min": float(reward.min()),
-            "reward_max": float(reward.max()),
+            #"reward_min": float(reward.min()),
 
-            "fisher_ema_mean": float(self.fisher_ema.mean()),
             "sample_count": self.sample_count + 1,
             "rhmc_time": rhmc_time,
         }
