@@ -1,125 +1,136 @@
-<h1 align="center">Outlier Synthesis via Hamiltonian Monte Carlo for Out-of-Distribution Detection</h1>
-<p align="center">
-  <a href="https://arxiv.org/abs/2501.16718"><img src="https://img.shields.io/badge/arXiv-2501.16718-AE4F55.svg?logo=arxiv" alt="Paper"></a>
-  <a href="https://github.com/Fir-lat/HamOS_OOD"><img src="https://img.shields.io/badge/Github-HamOS-8D4859.svg?logo=github" alt="Code"></a>
-  <a href="https://openreview.net/forum?id=N6ba2xsmds"><img src="https://img.shields.io/badge/OpenReview-HamOS-6D415E.svg" alt="Paper"></a>
-  <a href="https://iclr.cc/virtual/2025/poster/29899"><img src="https://img.shields.io/badge/Accepted-ICLR'25-4E3B64.svg" alt="License"></a>
-  <a href="https://iclr.cc/media/iclr-2025/Slides/29899.pdf"><img src="https://img.shields.io/badge/Slides-HamOS-33356A.svg" alt="Slides"></a>
-  <!-- <a href="https://arxiv.org/abs/2501.16718"><img src="https://img.shields.io/badge/arXiv-2501.16718-b31b1b.svg?logo=arxiv
-  " alt="Paper"></a>
-  <a href="https://github.com/Fir-lat/HamOS_OOD"><img src="https://img.shields.io/badge/Github-HamOS-333.svg?logo=github&color=333
-  " alt="Code"></a>
-  <a href="https://openreview.net/forum?id=N6ba2xsmds"><img src="https://img.shields.io/badge/OpenReview-HamOS-80261B.svg
-  " alt="Paper"></a>
-  <a href="https://openreview.net/forum?id=N6ba2xsmds"><img src="https://img.shields.io/badge/Accepted-ICLR'25-78C49D.svg
-  " alt="License"></a>
-  <a href="https://iclr.cc/media/iclr-2025/Slides/29899.pdf"><img src="https://img.shields.io/badge/Slides-HamOS-002FA7.svg
-  " alt="Slides"></a> -->
+ <div align="center">
+
+# Out-of-Distribution Detection via Efficient Outlier Synthesis
+
+### AMHMC
+
+<p>
+  <img src="https://img.shields.io/badge/AMHMC-Research%20Framework-374151?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Domain-Out--of--Distribution%20Detection-475569?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Approach-Efficient%20Outlier%20Synthesis-64748b?style=for-the-badge" />
 </p>
 
-This codebase provides a Pytorch implementation for ```HamOS``` in [Outlier Synthesis via Hamiltonian Monte Carlo for Out-of-Distribution Detection](https://openreview.net/forum?id=N6ba2xsmds) in ICLR 2025.
+</div>
 
-<p align="center"><img src="figure/hamos_framework.png" width=100%></p>
-<p align="center"><em>Figure.</em> Depiction of HamOS.</p>
-
-
-TODO:
-
-- [ ] Update the Project Page of HamOS.
-- [x] Update the Presentation [Slides](https://iclr.cc/media/iclr-2025/Slides/29899.pdf) and Video.
-- [x] Released the arXiv version of HamOS.
-- [x] Released the early version of sample code.
-
-## TL;DR
-
-We model the outlier synthesis process as Markov chain and utilize the Hamiltonian Monte Carlo to meander towards the target OOD distribution in the latent space.
-
-<p align="center"><img src="./figure/ICLR_2025_HamOS_Poster.png" width=100%></p>
+---
 
 ## Abstract
 
-Out-of-distribution (OOD) detection is crucial for developing trustworthy and reliable machine learning systems. Recent advances in training with auxiliary OOD data demonstrate efficacy in enhancing detection capabilities. Nonetheless, these methods heavily rely on acquiring a large pool of high-quality natural outliers. Some prior methods try to alleviate this problem by synthesizing virtual outliers but suffer from either poor quality or high cost due to the monotonous sampling strategy and the heavy-parameterized generative models. In this paper, we overcome all these problems by proposing the **Ham**iltonian Monte Carlo **O**utlier **S**ynthesis (**HamOS**) framework, which views the synthesis process as sampling from Markov chains. Based solely on the in-distribution data, the Markov chains can extensively traverse the feature space and generate diverse and representative outliers, hence exposing the model to miscellaneous potential OOD scenarios. The Hamiltonian Monte Carlo with sampling acceptance rate almost close to 1 also makes our framework enjoy great efficiency. By empirically competing with SOTA baselines on both standard and large-scale benchmarks, we verify the efficacy and efficiency of our proposed HamOS.
+Deep neural networks can produce confident predictions for inputs that do not belong to their training distribution. Reliable out-of-distribution (OOD) detection is therefore essential for deploying these models in unfamiliar environments.
 
-## Setup
+This project presents **AMHMC**, an approach to OOD detection through efficient outlier synthesis. Rather than depending exclusively on naturally occurring OOD examples, the framework explores the generation of informative synthetic outliers to support representation learning and improve the separation between in-distribution (ID) and OOD samples.
 
-### Environment
+The framework is evaluated using CIFAR-10 and CIFAR-100 as in-distribution datasets, with SVHN, MNIST, Places365, and DTD used as out-of-distribution datasets. The objective is to investigate whether efficient outlier synthesis can improve OOD detection while maintaining reliable in-distribution classification.
 
-1. Set up a virtualenv with python 3.10.9. You can use pyvenv or conda for this.
-2. Run ```pip install -r requirements.txt``` to get requirements
+---
 
-### Datasets
+## Dataset Availability
 
-Create a data directory as a base for all datasets. The default path to the directory of datasets is ```./data```.
+The experiments use the following publicly available datasets.
 
-For in-distribution (ID) datatsets, we consider CIFAR-10, CIFAR-100, and ImageNet-1K.
+### In-distribution datasets
 
-For out-of-distribution (OOD) test datasets, we use MNIST, SVHN, Textures, Places365, LSUN for CIFAR10/100; Textures, Places365, iNaturalist, SUN for ImageNet-1K.
+**CIFAR-10 and CIFAR-100**
 
+https://www.cs.toronto.edu/~kriz/cifar.html
 
-The overall file structure for ```./data``` is as follows:
+### Out-of-distribution datasets
+
+**SVHN — Street View House Numbers**
+
+http://ufldl.stanford.edu/housenumbers/
+
+**MNIST — Handwritten Digit Dataset**
+
+https://www.openml.org/d/554
+
+**Places365 — Scene Recognition Dataset**
+
+http://places2.csail.mit.edu/download.html
+
+**DTD — Describable Textures Dataset**
+
+https://www.robots.ox.ac.uk/~vgg/data/dtd/
+
+Download the datasets from their respective sources and organize them according to the directory structure.
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone <AMHMC_REPOSITORY_URL>
+cd <REPOSITORY_DIRECTORY>
 ```
-hamos_ood/
-└── data/
-  ├── benchmark_imglist/
-  │ ├── cifar10/
-  │ │ ├── test_cifar10.txt
-  │ │ ├── test_svhn.txt
-  │ │ └── ...
-  │ ├── cifar100/
-  │ ├── imagenet/
-  │ └── ...
-  ├── images_classic/
-  │ ├── cifar10/
-  │ ├── cifar100/
-  │ ├── svhn/
-  │ └── ...
-  └── images_largescale/
-    ├── imagenet_1k/
-    │ ├── train/
-    │ └── val/
-    └── ...
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
 ```
+
+### 3. Prepare datasets
+
+Download the required ID and OOD datasets using the links provided in the Dataset Availability section.
+
+Ensure that the datasets are placed in the directories expected by the experiment scripts.
+
+---
 
 ## Starting an Experiment
 
+AMHMC experiments are organized into separate training and evaluation scripts.
 
 ### Training
 
-We use bash scripts in ```./scripts``` for running the experiments. The config files in ```./configs``` are used to organize the experiments. For example, if you experiment on the CIFAR-10 dataset, please run:
-```
-sh scripts/ood/hamos/train/cifar10_train_hamos.sh
-```
+To train the AMHMC model using CIFAR-10:
 
-The experiment results will be placed at ```./results```.
+```bash
+sh scripts/ood/amhmc/train/cifar10_train_amhmc.sh
+```
 
 ### Evaluation
 
-To evaluate the trained model, please run:
-```
-sh scripts/ood/hamos/test/cifar10_test_hamos.sh
+After training, evaluate the trained model using:
+
+```bash
+sh scripts/ood/amhmc/test/cifar10_test_amhmc.sh
 ```
 
-The evaluation results will be placed in corresponding directory in ```./results```.
+Evaluation outputs are saved in:
+
+```text
+./results
+```
+
+---
+
+## Experimental Evaluation
+
+The framework is evaluated across multiple ID/OOD dataset combinations.
+
+- **In-distribution classification:** Measures classification performance on ID samples.
+- **OOD detection:** Evaluates the ability to distinguish ID samples from OOD inputs.
+- **Detection metrics:** Reports relevant OOD detection metrics across different dataset combinations.
+
+Numerical results should be reported from the corresponding experiment outputs.
+
+---
 
 ## Reference Code
 
-- OpenOOD: [https://github.com/Jingkang50/OpenOOD](https://github.com/Jingkang50/OpenOOD)
-- Spherical HMC: [https://github.com/amatsu-hoshi/SphericalHMC](https://github.com/amatsu-hoshi/SphericalHMC)
+This project is related to the original HamOS implementation:
 
+https://github.com/Fir-lat/HamOS_OOD
 
-## Citation
+AMHMC is maintained as a separate implementation with its own experiment scripts and outlier-synthesis workflow.
 
-If you find **HamOS** useful or relevant to your research, please kindly cite our paper:
+---
 
-```bibtex
-@inproceedings{li2025hamos,
-  title={Outlier Synthesis via Hamiltonian Monte Carlo for Out-of-Distribution Detection},
-  author={Li, Hengzhuang and Zhang, Teng},
-  booktitle={Proceedings of the 13th International Conference on Learning Representations},
-  year={2025}
-}
-```
+## Acknowledgements
 
-
+We acknowledge the original HamOS project and the broader research community for their contributions to out-of-distribution detection and outlier-synthesis research.
 
 
