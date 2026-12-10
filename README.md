@@ -58,20 +58,13 @@ Download the datasets from their respective sources and organize them according 
 
 ## Getting Started
 
-### 1. Clone the repository
-
-```bash
-git clone <AMHMC_REPOSITORY_URL>
-cd <REPOSITORY_DIRECTORY>
-```
-
-### 2. Install dependencies
+### 1. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Prepare datasets
+### 2. Prepare datasets
 
 Download the required ID and OOD datasets using the links provided in the Dataset Availability section.
 
